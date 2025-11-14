@@ -1,0 +1,38 @@
+function swap(array, index1, index2) {
+  const temp = array[index1]
+  array[index1] = array[index2];
+  array[index2] = temp;
+}
+
+function quickSort(array, left, right) {
+  let pivot;
+  let partitionIndex;
+
+  if (left < right) {
+    pivot = right;
+    partitionIndex = partition(array, pivot, left, right)
+
+    quickSort(array, left, partitionIndex - 1);
+    quickSort(array, partitionIndex + 1, right)
+  }
+  return array
+}
+
+function partition(array, pivot, left, right) {
+  let pivotValue = array[pivot];
+  let partitionIndex = left;
+
+  for (let i = left; i < right; i++) {
+    if (array[i] < pivotValue) {
+      swap(array, i , partitionIndex);
+      partitionIndex++
+    }
+  }
+
+  swap(array, partitionIndex, pivot)
+  return partitionIndex;
+}
+
+const array = [99, 44, 6, 2, 1, 5, 63, 87, 283, 4, 0];
+
+console.log(quickSort(array, 0, array.length - 1))
